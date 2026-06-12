@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* ═══════════════════════════════════════
+     COULEURS OFFICIELLES TASKFLOW
+     ═══════════════════════════════════════ */
+
+  /* ── Fonds ── */
+  --bg:        #F8FAFC;
+  --surface:   #FFFFFF;
+  --surface-2: #E2E8F0;
+  --border:    #CBD5E1;
+  --border-md: #94A3B8;
+
+  /* ── Texte ── */
+  --t1:        #0F172A;
+  --t2:        #334155;
+  --t3:        #475569;
+  --inv:       #FFFFFF;
+
+  /* ── Accents (couleurs logo) ── */
+  --accent:       #F59E0B;
+  --accent-hover: #D97706;
+  --accent-bg:    rgba(245,158,11,0.12);
+  --accent-bd:    rgba(245,158,11,0.35);
+
+  --blue:       #3B82F6;
+  --blue-hover: #1D4ED8;
+  --blue-bg:    rgba(59,130,246,0.12);
+  --blue-bd:    rgba(59,130,246,0.35);
+
+  --green:      #22C55E;
+  --green-hover:#16A34A;
+  --green-bg:   rgba(34,197,94,0.12);
+  --green-bd:   rgba(34,197,94,0.35);
+
+  --red:        #EF4444;
+  --red-hover:  #DC2626;
+  --red-bg:     rgba(239,68,68,0.12);
+  --red-bd:     rgba(239,68,68,0.35);
+
+  --amber:      #FACC15;
+  --amber-hover:#EAB308;
+  --amber-bg:   rgba(250,204,21,0.12);
+  --amber-bd:   rgba(250,204,21,0.35);
+
+  /* ── Rayons ── */
+  --r-sm: 6px; --r-md: 10px; --r-lg: 14px; --r-xl: 18px;
+}
+
+[data-theme="dark"] {
+  /* ── Fonds ── */
+  --bg:        #0B1220;
+  --surface:   #0F1A2B;
+  --surface-2: #1F2A44;
+  --border:    #1F2A44;
+  --border-md: #334155;
+
+  /* ── Texte ── */
+  --t1:        #FFFFFF;
+  --t2:        #E6EAF2;
+  --t3:        #AAB4C5;
+  --inv:       #0B1220;
+
+  /* ── Accents (mêmes couleurs, ajustés pour dark) ── */
+  --accent:       #F59E0B;
+  --accent-hover: #D97706;
+  --accent-bg:    rgba(245,158,11,0.15);
+  --accent-bd:    rgba(245,158,11,0.40);
+
+  --blue:       #3B82F6;
+  --blue-hover: #1D4ED8;
+  --blue-bg:    rgba(59,130,246,0.15);
+  --blue-bd:    rgba(59,130,246,0.40);
+
+  --green:      #22C55E;
+  --green-hover:#16A34A;
+  --green-bg:   rgba(34,197,94,0.15);
+  --green-bd:   rgba(34,197,94,0.40);
+
+  --red:        #EF4444;
+  --red-hover:  #DC2626;
+  --red-bg:     rgba(239,68,68,0.15);
+  --red-bd:     rgba(239,68,68,0.40);
+
+  --amber:      #FACC15;
+  --amber-hover:#EAB308;
+  --amber-bg:   rgba(250,204,21,0.15);
+  --amber-bd:   rgba(250,204,21,0.40);
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--t1);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+input, textarea, select, button { font-family: inherit; font-size: 14px; }
+
+input, textarea, select {
+  width: 100%;
+  background: var(--surface-2);
+  color: var(--t1);
+  border: 1px solid var(--border-md);
+  border-radius: var(--r-md);
+  padding: 10px 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder, textarea::placeholder { color: var(--t3); }
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+/* ═══════════════════════════════════════
+   BOUTONS
+   ═══════════════════════════════════════ */
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--inv);
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--r-md);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.01em;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: var(--surface-2);
+  color: var(--t1);
+  border: 1px solid var(--border-md);
+  padding: 10px 20px;
+  border-radius: var(--r-md);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-secondary:hover {
+  background: var(--surface);
+  border-color: var(--accent);
+}
+.btn-secondary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid var(--red-bd);
+  padding: 10px 20px;
+  border-radius: var(--r-md);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-danger:hover {
+  background: var(--red);
+  color: var(--inv);
+}
+
+.btn-blue {
+  background: var(--blue-bg);
+  color: var(--blue);
+  border: 1px solid var(--blue-bd);
+  padding: 10px 20px;
+  border-radius: var(--r-md);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-blue:hover {
+  background: var(--blue);
+  color: var(--inv);
+}
+
+.btn-green {
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid var(--green-bd);
+  padding: 10px 20px;
+  border-radius: var(--r-md);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-green:hover {
+  background: var(--green);
+  color: var(--inv);
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-md);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--t3); }
+
+.text-accent { color: var(--accent); }
+.text-blue   { color: var(--blue); }
+.text-green  { color: var(--green); }
+.text-red    { color: var(--red); }
+.text-amber  { color: var(--amber); }
+
+.bg-accent { background: var(--accent-bg); }
+.bg-blue   { background: var(--blue-bg); }
+.bg-green  { background: var(--green-bg); }
+.bg-red    { background: var(--red-bg); }
+.bg-amber  { background: var(--amber-bg); }
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.08); opacity: 0.7; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
